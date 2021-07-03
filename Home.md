@@ -6,11 +6,12 @@ The [Server](#Server-class) class is the only one interface faced to the user. M
 This class manages model instance generation and destruction.
 
 When its instance() method is called, the server does:
-1. If the model exists in cache => reuse that instance
-2. If model is not loaded:
-    2.1. If the number of instances exceeds the capacity, the server deletes an instance from the cache
-        Here, the server must delete the least recently used one.
-    2.2. Creates a new instance of the Model class
+1. Load or reuse the model  <br>
+ -> If the model exists in cache => reuse that instance <br>
+ -> If model is not loaded: <br>
+   --> If the number of instances exceeds the capacity, the server deletes an instance from the cache <br>
+     --->Here, the server must delete the least recently used one. <br>
+   --> Creates a new instance of the Model class and cache it <br>
 3. Call Model::inference() of the instance
 
 
