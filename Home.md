@@ -1,0 +1,71 @@
+## Model class
+### Methods
+- public constructor(id: int)
+- public inference(): void
+- public getId (): int
+
+#### public Model::constructor(id: int)
+Create a Model instance with given ID
+
+#### public Model::inference() : void
+This method does nothing. Just reserved.
+
+#### public Model::getId() : int
+Gets the model ID
+
+
+## Server class
+### Methods
++ constructor(maxInstanceCount: int)
++ public inference(modelId: int) : void
++ public getLoadedModelIds() : int[]
+
+#### Server::constructor(maxInstanceCount: int)
+	Creates a Server instance with given capacity (maxInstanceCount)
+
+#### Server::inference(int: modelId) : void
+	Calls inference() method of the model instance with given ID.
+	If the model is not instantiated, the server creates an instance of the Model with the given ID.
+	Once the model is loaded, the server retains the instance in some internal cache so that the instnace can be reused.
+	When creating a new instance, if the capacity is full, the server release the instance of which is the least recently used model.
+	Here, "used" means tow events; "instantiated" or "inference() method is called".
+
+#### Server::getLoadedModelIds(): int[]
+	Returns an array of model instances which are cached inside.
+	Each element of the array is the model ID.
+	This array must be orderd by the last-used time. For example, the first element of the array must be the least recently used one, and the last must be the most recently used one.
+
+### Description
+This class manages model instance generation and destruction.
+When instance() method is called, the server does:
+1. If the model exists in cache => reuse that instance
+2. If model is not loaded:
+    2.1. If the number of instances exceeds the capacity, the server deletes an instance from the cache
+    2.2. Creates a new instance of the Model class
+3. Call Model::instance() of the instance
+
+
+## Sample usage code (C#)
+```csharp
+static void Main()
+{
+	var capacity = 100;
+	var input = new int[] { 1, 2, 3, 4, 5, 6, 7, 8 ,9 } 
+
+	// Create a server instance with given capacity
+	var server = new Server(capacity);
+
+	// Request inference with the given modelIds and its order
+	foreach ( var modelId in input )
+	{
+		server.Inference(modelId);	
+	}
+
+        // -----------------------------
+	// Check the cache state
+	// Output should be 7,8,9
+        // -----------------------------
+	var loadedModelIds = server.GetLoadedModelIds();
+	System.Console.WriteLine(string.Join(",", loadedModelIds));
+}
+```
