@@ -39,19 +39,19 @@ Gets the model ID
 + public getLoadedModelIds() : int[]
 
 #### Server::constructor(maxInstanceCount: int)
-	Creates a Server instance with given capacity (maxInstanceCount)
+Creates a Server instance with given capacity (maxInstanceCount)
 
 #### Server::inference(int: modelId) : void
-	Calls inference() method of the model instance with given ID.
-	If the model is not instantiated, the server creates an instance of the Model with the given ID.
-	Once the model is loaded, the server retains the instance in some internal cache so that the instnace can be reused.
-	When creating a new instance, if the capacity is full, the server release the instance of which is the least recently used model.
-	Here, "used" means tow events; "instantiated" or "inference() method is called".
+Calls inference() method of the model instance with given ID.
+If the model is not instantiated, the server creates an instance of the Model with the given ID.
+Once the model is loaded, the server retains the instance in some internal cache so that the instnace can be reused.
+When creating a new instance, if the capacity is full, the server release the instance of which is the least recently used model.
+Here, "used" means tow events; "instantiated" or "inference() method is called".
 
 #### Server::getLoadedModelIds(): int[]
-	Returns an array of model instances which are cached inside.
-	Each element of the array is the model ID.
-	This array must be orderd by the last-used time. For example, the first element of the array must be the least recently used one, and the last must be the most recently used one.
+Returns an array of model instances which are cached inside.
+Each element of the array is the model ID.
+This array must be orderd by the last-used time. For example, the first element of the array must be the least recently used one, and the last must be the most recently used one.
 
 
 # Sample usage code (C#)
