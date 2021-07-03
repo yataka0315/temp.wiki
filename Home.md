@@ -9,6 +9,7 @@ When its instance() method is called, the server does:
 1. If the model exists in cache => reuse that instance
 2. If model is not loaded:
     2.1. If the number of instances exceeds the capacity, the server deletes an instance from the cache
+        Here, the server must delete the least recently used one.
     2.2. Creates a new instance of the Model class
 3. Call Model::inference() of the instance
 
