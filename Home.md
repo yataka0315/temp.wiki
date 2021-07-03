@@ -1,3 +1,19 @@
+# Summary
+We have a system to host many AI models. The server with a limited capacity caches the instance of the AI models so that we can reuse them, as loading new instance of the model is costly.
+
+## The server
+The [Server](#Server-class) class is the only one interface faced to the user. Models are dynamically loaded and unloaded transparently by the Server. 
+This class manages model instance generation and destruction.
+
+When its instance() method is called, the server does:
+1. If the model exists in cache => reuse that instance
+2. If model is not loaded:
+    2.1. If the number of instances exceeds the capacity, the server deletes an instance from the cache
+    2.2. Creates a new instance of the Model class
+3. Call Model::inference() of the instance
+
+
+# Classes
 ## Model class
 ### Methods
 - public constructor(id: int)
@@ -35,21 +51,12 @@ Gets the model ID
 	Each element of the array is the model ID.
 	This array must be orderd by the last-used time. For example, the first element of the array must be the least recently used one, and the last must be the most recently used one.
 
-### Description
-This class manages model instance generation and destruction.
-When instance() method is called, the server does:
-1. If the model exists in cache => reuse that instance
-2. If model is not loaded:
-    2.1. If the number of instances exceeds the capacity, the server deletes an instance from the cache
-    2.2. Creates a new instance of the Model class
-3. Call Model::instance() of the instance
 
-
-## Sample usage code (C#)
+# Sample usage code (C#)
 ```csharp
 static void Main()
 {
-	var capacity = 100;
+	var capacity = 3;
 	var input = new int[] { 1, 2, 3, 4, 5, 6, 7, 8 ,9 } 
 
 	// Create a server instance with given capacity
@@ -61,11 +68,8 @@ static void Main()
 		server.Inference(modelId);	
 	}
 
-        // -----------------------------
 	// Check the cache state
-	// Output should be 7,8,9
-        // -----------------------------
 	var loadedModelIds = server.GetLoadedModelIds();
-	System.Console.WriteLine(string.Join(",", loadedModelIds));
+	System.Console.WriteLine(string.Join(",", loadedModelIds)); // => 7,8,9
 }
 ```
