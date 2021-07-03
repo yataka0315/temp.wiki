@@ -51,7 +51,7 @@ Here, "used" means tow events; "instantiated" or "inference() method is called".
 #### Server::getLoadedModelIds(): int[]
 Returns an array of model instances which are cached inside.
 Each element of the array is the model ID.
-This array must be orderd by the last-used time. For example, the first element of the array must be the least recently used one, and the last must be the most recently used one.
+This array must be ordered by the last-used time. For example, the first element of the array must be the least recently used one, and the last must be the most recently used one.
 
 
 # Sample usage code (C#)
